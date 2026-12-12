@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/* ───────── Tipografías (solo subconjunto latino, incrustadas en el build) ───────── */
+@font-face {
+  font-family: "Fredoka Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("../node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Nunito Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Caveat Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url("../node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* ───────── Paleta y tokens ───────── */
+@theme {
+  --font-display: "Fredoka Variable", "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --font-body: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --font-hand: "Caveat Variable", "Segoe Print", cursive;
+
+  --color-lav-50: #f7f2ff;
+  --color-lav-100: #ece3ff;
+  --color-lav-200: #dccdfc;
+  --color-lav-300: #c6adf6;
+  --color-lav-400: #ac8eec;
+  --color-lav-500: #8f6edb;
+  --color-lav-600: #7550c2;
+  --color-lav-700: #5b3f9e;
+  --color-lav-900: #2c2050;
+
+  --color-blush-50: #fff3f8;
+  --color-blush-100: #ffe6f0;
+  --color-blush-200: #ffd0e2;
+  --color-blush-300: #ffb4d0;
+  --color-blush-400: #ff91ba;
+  --color-blush-500: #f46c9c;
+
+  --color-cielo-50: #f0f8ff;
+  --color-cielo-100: #e0f1ff;
+  --color-cielo-200: #c6e5ff;
+  --color-cielo-300: #9fd1fb;
+  --color-cielo-400: #72b8f2;
+
+  --color-butter-200: #fff1b8;
+  --color-butter-300: #ffe48a;
+  --color-butter-400: #ffd25e;
+
+  --color-cream: #fffaf2;
+  --color-ink: #5a4a6e;
+  --color-ink-soft: #8b7b9f;
+
+  --shadow-soft: 0 10px 30px -10px rgb(143 110 219 / 0.35);
+  --shadow-pop: 0 14px 34px -12px rgb(244 108 156 / 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #e9ddfb;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-lav-400);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+::selection {
+  background: var(--color-blush-200);
+}
+
+/* Barra de scroll suave */
+.soft-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(172 142 236 / 0.5) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+.soft-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.soft-scroll::-webkit-scrollbar-thumb {
+  background: rgb(172 142 236 / 0.45);
+  border-radius: 99px;
+}
+
+/* ───────── Superficies ───────── */
+.glass {
+  background: rgb(255 255 255 / 0.66);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgb(255 255 255 / 0.8);
+  box-shadow: var(--shadow-soft);
+}
+.glass-dark {
+  background: rgb(44 32 80 / 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgb(255 255 255 / 0.18);
+}
+
+.btn-kawaii {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: white;
+  border-radius: 999px;
+  padding: 0.85rem 1.8rem;
+  background: linear-gradient(135deg, #ff9cc4 0%, #c6a2f7 100%);
+  box-shadow: 0 8px 0 -2px #b57fe0, 0 16px 28px -10px rgb(181 127 224 / 0.7);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s;
+  overflow: hidden;
+}
+.btn-kawaii:hover {
+  transform: translateY(-3px) scale(1.03);
+}
+.btn-kawaii:active {
+  transform: translateY(4px) scale(0.98);
+  box-shadow: 0 3px 0 -2px #b57fe0, 0 8px 14px -8px rgb(181 127 224 / 0.7);
+}
+.btn-kawaii::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shimmer 3.8s ease-in-out infinite;
+}
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  border-radius: 999px;
+  padding: 0.6rem 1.15rem;
+  background: rgb(255 255 255 / 0.8);
+  border: 1.5px solid var(--color-lav-200);
+  color: var(--color-lav-700);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, box-shadow 0.2s;
+}
+.btn-soft:hover {
+  background: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -10px rgb(143 110 219 / 0.6);
+}
+.btn-soft:active {
+  transform: scale(0.96);
+}
+
+.text-outline-soft {
+  text-shadow: 0 2px 0 rgb(255 255 255 / 0.7), 0 6px 18px rgb(143 110 219 / 0.25);
+}
+
+/* ───────── Animaciones decorativas (se desactivan con movimiento reducido) ───────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(calc(var(--amp, 10px) * -1)) rotate(calc(var(--r, 0deg) * -1)); }
+}
+@keyframes drift {
+  from { transform: translateX(-35vw); }
+  to { transform: translateX(135vw); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(20deg); }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+@keyframes shimmer {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95.5% { transform: scaleY(0.08); }
+}
+@keyframes flap {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.35); }
+}
+@keyframes firefly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(var(--fx, 20px), var(--fy, -40px)); opacity: 0.8; }
+  85% { opacity: 1; }
+  100% { transform: translate(calc(var(--fx, 20px) * -0.4), calc(var(--fy, -40px) * 2)); opacity: 0; }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+@keyframes puff {
+  0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translate(14px, -34px) scale(1.2); opacity: 0; }
+}
+@keyframes sparkle-pop {
+  0%, 100% { transform: scale(0) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(90deg); opacity: 1; }
+}
+
+.anim-float { animation: float var(--d, 5s) ease-in-out var(--delay, 0s) infinite; }
+.anim-drift { animation: drift var(--d, 90s) linear var(--delay, 0s) infinite; }
+.anim-twinkle { animation: twinkle var(--d, 3s) ease-in-out var(--delay, 0s) infinite; }
+.anim-wiggle { animation: wiggle var(--d, 2.4s) ease-in-out var(--delay, 0s) infinite; }
+.anim-sway { animation: sway var(--d, 6s) ease-in-out var(--delay, 0s) infinite; transform-origin: 50% 100%; }
+.anim-glow { animation: glow var(--d, 4s) ease-in-out var(--delay, 0s) infinite; }
+.anim-spin { animation: spin-slow var(--d, 40s) linear infinite; }
+.anim-firefly { animation: firefly var(--d, 9s) ease-in-out var(--delay, 0s) infinite; }
+.anim-puff { animation: puff 3.2s ease-out var(--delay, 0s) infinite; }
+.anim-flap { animation: flap 0.32s ease-in-out infinite; }
+.anim-sparkle { animation: sparkle-pop 1.4s ease-in-out var(--delay, 0s) infinite; }
+.anim-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [class*="anim-"] { animation: none !important; }
+  .btn-kawaii::after { animation: none; }
+  .anim-drift-keep { transform: none; }
+}
+
+/* Papel del diario */
+.paper-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    rgb(172 142 236 / 0.22) 28px
+  );
+}
+.dots-bg {
+  background-image: radial-gradient(rgb(255 255 255 / 0.55) 2px, transparent 2.5px);
+  background-size: 22px 22px;
+}
